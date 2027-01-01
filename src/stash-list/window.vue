@@ -460,18 +460,9 @@ export default defineComponent({
     },
 
     async stash(ev: MouseEvent | KeyboardEvent) {
-      this.attempt(async () => {
-        let to_stash = this.targetWindow.children;
-        if (!the.model.options.sync.state.stash_include_pinned) {
-          to_stash = to_stash.filter(t => t.type !== "tab" || !t.pinned);
-        }
-
-        if (to_stash.length === 0) return;
-        await the.model.putItemsInFolder({
-          items: copyIf(ev.altKey, to_stash),
-          toFolder: await the.model.createStashFolder(),
-        });
-      });
+      this.attempt(() =>
+        the.model.stashAllTabsInWindow(this.targetWindow, {copy: ev.altKey}),
+      );
     },
 
     async removeUnstashed() {

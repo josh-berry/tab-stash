@@ -642,11 +642,7 @@ export default defineComponent({
       const win = the.model.tabs.targetWindow.value;
       if (!win) return;
 
-      let items = win.children;
-      if (!the.model.options.sync.state.stash_include_pinned) {
-        items = items.filter(item => item.type !== "tab" || !item.pinned);
-      }
-
+      const items = the.model.stashableItemsInWindow(win);
       the.model.attempt(
         async () =>
           await the.model.putItemsInFolder({
